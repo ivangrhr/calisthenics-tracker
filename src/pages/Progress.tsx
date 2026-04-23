@@ -160,6 +160,7 @@ function PickerCard({
         <Select value={selectedId ?? ""} onValueChange={onChange}>
           <SelectTrigger
             id="progress-exercise"
+            aria-label="Track which exercise"
             className="w-full h-14 text-base data-[size=default]:h-14 font-semibold"
           >
             <SelectValue placeholder="Pick an exercise" />
@@ -172,9 +173,9 @@ function PickerCard({
                 </SelectLabel>
                 {items.map((ex) => (
                   <SelectItem key={ex.id} value={ex.id}>
-                    <span className="flex items-center justify-between gap-4 w-full">
-                      <span>{ex.name}</span>
-                      <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground font-semibold tabular-nums">
+                    <span className="flex items-center justify-between gap-3 w-full min-w-0">
+                      <span className="truncate">{ex.name}</span>
+                      <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground font-semibold tabular-nums shrink-0">
                         {ex.logCount} {ex.logCount === 1 ? "set" : "sets"}
                       </span>
                     </span>
@@ -311,6 +312,7 @@ function ChartSection({
                     tick={{ fill: "currentColor", fontSize: 12 }}
                     tickFormatter={formatAxisDate}
                     tickMargin={8}
+                    minTickGap={28}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -331,6 +333,9 @@ function ChartSection({
                       strokeOpacity: 0.25,
                       strokeWidth: 1,
                     }}
+                    offset={12}
+                    allowEscapeViewBox={{ x: false, y: true }}
+                    wrapperStyle={{ zIndex: 10, outline: "none" }}
                   />
                   <Line
                     type="monotone"
@@ -370,7 +375,7 @@ function ChartTooltip({
   if (!active || !payload || payload.length === 0) return null
   const point = payload[0].payload
   return (
-    <div className="rounded-md border border-border bg-popover text-popover-foreground shadow-md px-3 py-2 text-xs space-y-1 min-w-[160px]">
+    <div className="rounded-md border border-border bg-popover text-popover-foreground shadow-md px-3 py-2 text-xs space-y-1 min-w-[160px] max-w-[min(260px,calc(100vw-2rem))]">
       <p className="font-semibold text-foreground">
         {formatTooltipDate(point.date)}
       </p>
@@ -382,7 +387,7 @@ function ChartTooltip({
           volume
         </span>
       </p>
-      <p className="text-muted-foreground">
+      <p className="text-muted-foreground break-words">
         {point.setCount} {point.setCount === 1 ? "set" : "sets"}:{" "}
         <span className="text-foreground font-semibold tabular-nums">
           {point.setBreakdown.join(", ")}
@@ -454,7 +459,7 @@ function ErrorState({
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground">{message}</p>
-        <Button variant="outline" onClick={onRetry}>
+        <Button variant="outline" onClick={onRetry} className="min-h-11">
           Retry
         </Button>
       </CardContent>

@@ -133,7 +133,7 @@ function ActiveWorkout({
   return (
     <>
       <header className="flex items-baseline justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <p className="text-xs uppercase tracking-[0.2em] text-primary font-semibold">
             Workout in progress
           </p>
@@ -141,7 +141,11 @@ function ActiveWorkout({
             Log your sets
           </h1>
         </div>
-        <p className="stat-number text-3xl sm:text-4xl text-foreground tabular-nums">
+        <p
+          className="stat-number text-2xl sm:text-4xl text-foreground tabular-nums shrink-0"
+          aria-label="Elapsed time"
+          aria-live="off"
+        >
           {formatElapsed(elapsed)}
         </p>
       </header>
@@ -276,11 +280,12 @@ function ExerciseLogger({
               ref={repsInputRef}
               id="reps"
               name="reps"
-              type="number"
+              type="text"
               inputMode="numeric"
               pattern="[0-9]*"
-              min={1}
-              max={999}
+              autoComplete="off"
+              enterKeyHint="done"
+              maxLength={3}
               placeholder="0"
               value={reps}
               onChange={(e) => setReps(e.target.value.replace(/[^0-9]/g, ""))}
@@ -367,18 +372,18 @@ function LoggedSetsList({ sets }: { sets: LoggedSet[] }) {
                   {groupSets.map((s) => (
                     <li
                       key={s.set_id}
-                      className="py-2 flex items-center justify-between gap-4"
+                      className="py-2 flex items-center gap-3 sm:gap-4"
                     >
-                      <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-semibold">
+                      <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-semibold shrink-0">
                         Set {s.set_number}
                       </span>
-                      <span className="stat-number text-2xl text-foreground tabular-nums">
+                      <span className="stat-number text-2xl text-foreground tabular-nums flex-1 text-right">
                         {s.reps}
                         <span className="ml-1 text-xs text-muted-foreground font-semibold tracking-wide uppercase">
                           reps
                         </span>
                       </span>
-                      <span className="text-xs text-muted-foreground tabular-nums">
+                      <span className="text-xs text-muted-foreground tabular-nums shrink-0">
                         {formatClock(s.logged_at)}
                       </span>
                     </li>
@@ -465,14 +470,16 @@ function ErrorBanner({
   return (
     <div
       role="alert"
-      className="rounded-md border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm flex items-start gap-3"
+      className="rounded-md border border-destructive/40 bg-destructive/10 pl-4 pr-1 py-2 text-sm flex items-start gap-3"
     >
-      <AlertTriangle className="text-destructive mt-0.5 shrink-0" />
-      <p className="flex-1 text-destructive-foreground">{message}</p>
+      <AlertTriangle className="text-destructive mt-2 shrink-0" />
+      <p className="flex-1 text-destructive-foreground py-1.5 min-w-0 break-words">
+        {message}
+      </p>
       <button
         type="button"
         onClick={onDismiss}
-        className="text-muted-foreground hover:text-foreground shrink-0"
+        className="size-10 -my-1 shrink-0 inline-flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         aria-label="Dismiss error"
       >
         <X className="size-4" />

@@ -14,7 +14,10 @@ export default function Dashboard() {
         <p className="text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-2">
           Welcome back
         </p>
-        <h1 className="font-display text-3xl sm:text-5xl font-black tracking-tight leading-[0.95] break-all">
+        <h1
+          className="font-display text-3xl sm:text-5xl font-black tracking-tight leading-[0.95]"
+          style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}
+        >
           {displayName}
         </h1>
         <p className="mt-3 text-muted-foreground text-base sm:text-lg">

@@ -84,7 +84,10 @@ export default function History() {
             value={dateRange}
             onValueChange={(v) => setDateRange(v as DateRange)}
           >
-            <SelectTrigger className="w-full sm:w-44 h-10 data-[size=default]:h-10">
+            <SelectTrigger
+              aria-label="Date range"
+              className="w-full sm:w-44 h-11 data-[size=default]:h-11 text-base sm:text-sm"
+            >
               <SelectValue placeholder="Date range" />
             </SelectTrigger>
             <SelectContent>
@@ -97,7 +100,10 @@ export default function History() {
           </Select>
 
           <Select value={exerciseFilter} onValueChange={setExerciseFilter}>
-            <SelectTrigger className="w-full sm:flex-1 h-10 data-[size=default]:h-10">
+            <SelectTrigger
+              aria-label="Filter by exercise"
+              className="w-full sm:flex-1 h-11 data-[size=default]:h-11 text-base sm:text-sm"
+            >
               <SelectValue placeholder="All exercises" />
             </SelectTrigger>
             <SelectContent>
@@ -223,7 +229,7 @@ function ErrorState({
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground">{message}</p>
-        <Button variant="outline" onClick={onRetry}>
+        <Button variant="outline" onClick={onRetry} className="min-h-11">
           Retry
         </Button>
       </CardContent>

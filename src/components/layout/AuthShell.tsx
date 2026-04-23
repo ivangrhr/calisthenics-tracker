@@ -20,7 +20,15 @@ export function AuthShell({
 }: AuthShellProps) {
   return (
     <div className="min-h-full flex flex-col bg-background text-foreground">
-      <div className="flex-1 flex items-center justify-center px-4 py-10 sm:py-16">
+      <div
+        className="flex-1 flex items-center justify-center py-8 sm:py-16"
+        style={{
+          paddingTop: "max(2rem, env(safe-area-inset-top))",
+          paddingBottom: "max(2rem, env(safe-area-inset-bottom))",
+          paddingLeft: "max(1rem, env(safe-area-inset-left))",
+          paddingRight: "max(1rem, env(safe-area-inset-right))",
+        }}
+      >
         <div className="w-full max-w-md">
           <div className="mb-8 text-center sm:text-left">
             <p className="text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-3">

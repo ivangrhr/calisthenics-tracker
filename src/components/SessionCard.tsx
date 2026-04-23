@@ -40,6 +40,10 @@ export function SessionCard({
 
   const detailsId = `session-${session.id}-details`
 
+  const summaryAriaLabel = `${
+    expanded ? "Collapse" : "Expand"
+  } session from ${formatRelativeDate(session.started_at)}`
+
   return (
     <Card className="overflow-hidden py-0 gap-0 transition-colors hover:border-primary/40">
       <button
@@ -47,7 +51,8 @@ export function SessionCard({
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
         aria-controls={detailsId}
-        className="w-full text-left px-4 sm:px-5 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-md"
+        aria-label={summaryAriaLabel}
+        className="w-full text-left px-4 sm:px-5 py-4 min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-md"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
@@ -134,18 +139,18 @@ export function SessionCard({
                     {group.sets.map((s) => (
                       <li
                         key={s.id}
-                        className="py-2 flex items-center justify-between gap-3"
+                        className="py-2 flex items-center gap-2 sm:gap-3"
                       >
-                        <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-semibold">
+                        <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground font-semibold shrink-0">
                           Set {s.set_number}
                         </span>
-                        <span className="stat-number text-xl text-foreground tabular-nums">
+                        <span className="stat-number text-xl text-foreground tabular-nums flex-1 text-right">
                           {s.reps}
                           <span className="ml-1 text-[10px] text-muted-foreground font-semibold tracking-wide uppercase">
                             reps
                           </span>
                         </span>
-                        <span className="text-xs text-muted-foreground tabular-nums">
+                        <span className="text-xs text-muted-foreground tabular-nums shrink-0">
                           {formatTime(s.logged_at)}
                         </span>
                       </li>
