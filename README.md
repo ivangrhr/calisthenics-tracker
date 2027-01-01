@@ -114,5 +114,5 @@ Bold and athletic — inspired by Strava and Nike Training Club.
 
 ## Status
 
-This is a scaffold only. Feature pages currently render "[Page] coming soon"
-placeholders; real functionality is added in subsequent steps.
+MVP complete: sign-up and login, set-by-set workout logging, workout history
+and a per-exercise progress chart, with a mobile polish pass.
